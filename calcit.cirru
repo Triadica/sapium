@@ -84,7 +84,7 @@
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (nil? build-errors)
+            if (js-nullish? build-errors)
               do (render-app!) (replace-control-loop! 10 on-control-event)
                 set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
                 hud! |ok~ |OK
