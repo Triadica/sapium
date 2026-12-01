@@ -7,6 +7,10 @@ Based on code:
 - Ray Marching https://www.shadertoy.com/view/tlVGDc
 - SDFs https://iquilezles.org/articles/distfunctions/
 
+### Calcit 0.53.0 使用说明
+
+使用配对的 Calcit 和 `@calcit/procs` 0.53.0，重新安装正式依赖并生成 JS。SDF 场景、shader 和热更新 HUD 保持；本轮只复验默认画面，未覆盖全部控制方式或设备。
+
 ### Calcit 0.49.0 使用说明
 
 升级时配套使用 Calcit 和 `@calcit/procs` 0.49.0、Touch Control 0.0.48、
