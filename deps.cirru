@@ -1,6 +1,6 @@
 
-{} (:calcit-version |0.53.0)
+{} (:calcit-version |0.57.0)
   :version |0.0.22
-  :dependencies $ {} (|Triadica/touch-control |0.0.51)
-    |calcit-lang/js-ffi |0.2.31
-    |calcit-lang/quaternion |0.2.32
+  :dependencies $ {} (|Triadica/touch-control |0.0.52)
+    |calcit-lang/js-ffi |0.2.34
+    |calcit-lang/quaternion |0.2.33
