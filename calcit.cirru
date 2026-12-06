@@ -35,11 +35,11 @@
           :schema $ quote Trait
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            if dev? $ load-console-formatter!
+            if dev? $ calcit.js/load-console-formatter!
             twgl/setDefaults $ js-object $ :attribPrefix |a_
             render-control!
             start-control-loop! 10 on-control-event
-            set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
+            calcit.js/set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
             reset-canvas-size!
             render-app!
           :examples $ []
@@ -86,7 +86,7 @@
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (render-app!) (replace-control-loop! 10 on-control-event)
-                set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
+                calcit.js/set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
                 hud! |ok~ |OK
               hud! |error build-errors
             , &unit
@@ -106,17 +106,17 @@
                 primitives $ js-cast twgl/primitives 'sapium.app.main/PrimitivesHost
                 position $ primitives .create-augmented-typed-array 2 6
                 uv $ primitives .create-augmented-typed-array 2 6
-              position .push $ js-array -1 -1 1 -1 -1 1 -1 1 1 -1 1 1
-              uv .push $ js-array 0 0 1 0 0 1 0 1 1 0 1 1
+              position .push $ calcit.js/js-array -1 -1 1 -1 -1 1 -1 1 1 -1 1 1
+              uv .push $ calcit.js/js-array 0 0 1 0 0 1 0 1 1 0 1 1
               let
                   arrays $ js-object (:position position) (:uv uv)
                   buffer-info $ twgl/createBufferInfoFromArrays gl-raw arrays
                   uniforms $ js-object
-                    :u_screen_resolution $ js-array scaled-width scaled-height
+                    :u_screen_resolution $ calcit.js/js-array scaled-width scaled-height
                     :u_time $ * 0.001 $ performance-now
-                    :forward $ to-js-data $ v3-coordinates @*viewer-forward
-                    :upward $ to-js-data $ v3-coordinates @*viewer-upward
-                    :viewer_position $ to-js-data $ v3-coordinates @*viewer-position
+                    :forward $ calcit.js/to-js-data $ v3-coordinates @*viewer-forward
+                    :upward $ calcit.js/to-js-data $ v3-coordinates @*viewer-upward
+                    :viewer_position $ calcit.js/to-js-data $ v3-coordinates @*viewer-position
                 twgl/resizeCanvasToDisplaySize (gl :canvas) dpr
                 gl .enable $ gl :depth-test
                 gl .enable $ gl :cull-face
@@ -179,7 +179,7 @@
               if (&map:contains? caches field)
                 .unwrap $ .get caches field
                 let
-                    raw $ twgl/createProgramInfo gl $ js-array vs fs
+                    raw $ twgl/createProgramInfo gl $ calcit.js/js-array vs fs
                     program $ js-cast
                       expect-object "|Failed to compile shader with TWGL.createProgramInfo" raw
                       , 'sapium.config/ProgramInfoHost
@@ -230,7 +230,7 @@
           :code $ quote $ defn read-mobile ()
             let
                 host $ js-cast
-                  new mobile-detect $ user-agent
+                  calcit.js/new mobile-detect $ user-agent
                   , 'sapium.config/MobileDetectHost
               js-nullish->option $ host .mobile
           :examples $ []
