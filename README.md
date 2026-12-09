@@ -7,6 +7,10 @@ Based on code:
 - Ray Marching https://www.shadertoy.com/view/tlVGDc
 - SDFs https://iquilezles.org/articles/distfunctions/
 
+### Calcit 0.62.0-alpha.4 使用说明
+
+使用者需将 Calcit 与 `@calcit/procs` 同步到 0.62.0-alpha.4，配对 Touch Control 0.0.56、Quaternion 0.2.39 和 JS-FFI 0.2.42，重新解析依赖并生成 JS。原 SDF 场景、shader 与热更新 HUD 保持；正式依赖图的全部定义、strict 和前端构建通过。本地隔离浏览器已看到画面，触摸设备及真实 GPU 仍需单独验收。
+
 ### Calcit 0.61.0 使用说明
 
 使用配对的 Calcit 和 `@calcit/procs` 0.61.0，重新安装正式依赖并生成 JS。SDF 场景、shader 和热更新 HUD 保持；隔离浏览器已验证画面与拖动控制；真实 GPU 和触摸设备仍需验收。
@@ -48,8 +52,8 @@ strict workflow（diagnostics=[]）与前端编译/构建通过。npm 包龄门�
 另开终端运行 `calcit -w`。本项目没有 definition-attached tests，不将空测试结果
 作为验收；CI 检查完整类型和构建；本轮隔离 Chrome（软件 WebGL）已验收画面出帧、左右方向盘拖动及刷新，
 未捕获运行时异常。未将局部控制验收扩大为物理手柄或全部按键组合验证。
-现有 TWGL `createProgramInfo` 的一处外部函数 `unsafe-coerce` 合同仍保留，
-返回值继续经过空值检查和 `ProgramInfoHost` 检查；完整 strict 通过不等于该宿主调用已被深度证明。
+TWGL `createProgramInfo` 的返回值经过空值及 `ProgramInfoHost` 检查；
+完整 strict 通过不等于第三方宿主实现的行为已被证明。
 
 部署只针对前端资源。保留原 `Triadica/sapium/assets/` COS 前缀、
 `/web-assets/repo/Triadica/sapium` 页面目标及 main-only 发布策略。
