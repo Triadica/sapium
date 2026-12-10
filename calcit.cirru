@@ -16,6 +16,14 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
+        'HudHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait HudHost
+            .success! $ Fn HudHost $ -> Unit
+            .error! $ Fn HudHost $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :names $ {} (:error! |error) (:success! |success)
+          :schema $ quote Trait
         'PrimitivesHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait PrimitivesHost
             .create-augmented-typed-array $ Fn sapium.app.main/PrimitivesHost Number Number $ -> sapium.app.main/AugmentedArrayHost
@@ -84,12 +92,14 @@
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-nullish? build-errors)
-              do (render-app!) (replace-control-loop! 10 on-control-event)
-                calcit.js/set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
-                hud! |ok~ |OK
-              hud! |error build-errors
-            , &unit
+            let
+                hud $ js-cast hud-module HudHost
+              if (js-nullish? build-errors)
+                do (render-app!) (replace-control-loop! 10 on-control-event)
+                  calcit.js/set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
+                  hud .success!
+                hud .error!
+              , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'render-app! $ %{} 'CodeEntry (:doc |)
@@ -141,7 +151,7 @@
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns sapium.app.main
-          :require (|./calcit.build-errors :default build-errors) (|bottom-tip :default hud!)
+          :require (|./calcit.build-errors :default build-errors)
             sapium.config :refer $ dev? dpr inline-shader cached-build-program
             |twgl.js :as twgl
             touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
@@ -150,6 +160,7 @@
             js-ffi.contract :refer $ expect-number
             js-ffi.browser :refer $ window-host element-set-style!
             js-ffi.shared :refer $ performance-now
+            |../hud.mjs :default hud-module
     'sapium.config $ %{} 'FileEntry
       :defs $ {}
         '*shader-programs $ %{} 'CodeEntry (:doc |)
