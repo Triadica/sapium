@@ -7,6 +7,10 @@ Based on code:
 - Ray Marching https://www.shadertoy.com/view/tlVGDc
 - SDFs https://iquilezles.org/articles/distfunctions/
 
+### Calcit 0.62.0-alpha.5 使用说明
+
+使用者需将 Calcit 与 `@calcit/procs` 同步到 0.62.0-alpha.5，配对 Touch Control 0.0.57、Quaternion 0.2.40 和 JS-FFI 0.2.44，重新解析依赖并生成 JS。原 SDF 场景、shader 与热更新 HUD 保持；正式依赖图的全部定义、strict 和前端构建通过。
+
 ### Calcit 0.62.0-alpha.4 使用说明
 
 使用者需将 Calcit 与 `@calcit/procs` 同步到 0.62.0-alpha.4，配对 Touch Control 0.0.56、Quaternion 0.2.39 和 JS-FFI 0.2.42，重新解析依赖并生成 JS。原 SDF 场景、shader 与热更新 HUD 保持；正式依赖图的全部定义、strict 和前端构建通过。本地隔离浏览器已看到画面，触摸设备及真实 GPU 仍需单独验收。
