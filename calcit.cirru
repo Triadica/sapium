@@ -3,45 +3,39 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |sapium
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'sapium.app.main/main!) (:mode :js) (:reload-fn 'sapium.app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'sapium.app.main/main!) (:mode :js) (:reload-fn 'sapium.app.main/reload!) (:target :browser)
       :modules $ [] |touch-control/ |quaternion/ |js-ffi/
-      :type-slots $ {}
   :files $ {}
     'sapium.app.main $ %{} 'FileEntry
       :defs $ {}
-        'AugmentedArrayHost $ %{} 'CodeEntry (:doc |)
+        'AugmentedArrayHost $ %{} 'CodeEntry
           :code $ quote $ deftrait AugmentedArrayHost
             .push $ Fn sapium.app.main/AugmentedArrayHost JsObject $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'HudHost $ %{} 'CodeEntry (:doc |)
+        'HudHost $ %{} 'CodeEntry
           :code $ quote $ deftrait HudHost
             .success! $ Fn HudHost $ -> Unit
             .error! $ Fn HudHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:error! |error) (:success! |success)
           :schema $ quote Trait
-        'PrimitivesHost $ %{} 'CodeEntry (:doc |)
+        'PrimitivesHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PrimitivesHost
             .create-augmented-typed-array $ Fn sapium.app.main/PrimitivesHost Number Number $ -> sapium.app.main/AugmentedArrayHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'WebGLHost $ %{} 'CodeEntry (:doc |)
+        'WebGLHost $ %{} 'CodeEntry
           :code $ quote $ deftrait WebGLHost (:canvas 'js-ffi.browser/DomElementHost) (:depth-test 'Number) (:cull-face 'Number) (:color-buffer-bit 'Number) (:depth-buffer-bit 'Number) (:triangles 'Number)
             .enable $ Fn sapium.app.main/WebGLHost Number $ -> Unit
             .viewport $ Fn sapium.app.main/WebGLHost Number Number Number Number $ -> Unit
             .clear-color $ Fn sapium.app.main/WebGLHost Number Number Number Number $ -> Unit
             .clear $ Fn sapium.app.main/WebGLHost Number $ -> Unit
             .use-program $ Fn sapium.app.main/WebGLHost JsObject $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:color-buffer-bit |COLOR_BUFFER_BIT) (:cull-face |CULL_FACE) (:depth-buffer-bit |DEPTH_BUFFER_BIT) (:depth-test |DEPTH_TEST) (:triangles |TRIANGLES)
           :schema $ quote Trait
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             if dev? $ calcit.js/load-console-formatter!
             twgl/setDefaults $ js-object $ :attribPrefix |a_
@@ -50,9 +44,8 @@
             calcit.js/set! js/window.onresize $ fn (e) (reset-canvas-size!) (render-app!)
             reset-canvas-size!
             render-app!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'on-control-event $ %{} 'CodeEntry (:doc |)
+        'on-control-event $ %{} 'CodeEntry
           :code $ quote $ defn on-control-event (elapsed states _delta)
             let
                 l-move $ .map (:left-move states) refine-strength
@@ -82,15 +75,13 @@
                   not= r-move $ [] 0 0
                 render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Number touch-control.core/ControlState touch-control.core/ControlDelta (-> Unit) (:features :state)
-        'refine-strength $ %{} 'CodeEntry (:doc |)
+        'refine-strength $ %{} 'CodeEntry
           :code $ quote $ defn refine-strength (x)
             * x 0.1 $ sqrt $ expect-number |Math.abs
               js/Math.abs $ &* x 0.01
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             let
                 hud $ js-cast hud-module HudHost
@@ -100,9 +91,8 @@
                   hud .success!
                 hud .error!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             let
                 vs $ inline-shader |rhombus.vert
@@ -138,51 +128,44 @@
                 twgl/setUniforms program-info uniforms
                 twgl/drawBufferInfo gl-raw buffer-info $ gl :triangles
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'reset-canvas-size! $ %{} 'CodeEntry (:doc |)
+        'reset-canvas-size! $ %{} 'CodeEntry
           :code $ quote $ defn reset-canvas-size! ()
             let
                 host $ window-host
               element-set-style! canvas |width $ str (host :inner-width) |px
               element-set-style! canvas |height $ str (host :inner-height) |px
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns sapium.app.main
-          :require (|./calcit.build-errors :default build-errors)
-            sapium.config :refer $ dev? dpr inline-shader cached-build-program
-            |twgl.js :as twgl
-            touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
-            sapium.global :refer $ *gl-context canvas
-            sapium.perspective :refer $ *viewer-position *viewer-forward *viewer-upward move-viewer-by! rotate-glance-by! spin-glance-by! v3-coordinates
-            js-ffi.contract :refer $ expect-number
-            js-ffi.browser :refer $ window-host element-set-style!
-            js-ffi.shared :refer $ performance-now
-            |../hud.mjs :default hud-module
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns sapium.app.main $ :require (|./calcit.build-errors :default build-errors)
+          sapium.config :refer $ dev? dpr inline-shader cached-build-program
+          |twgl.js :as twgl
+          touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
+          sapium.global :refer $ *gl-context canvas
+          sapium.perspective :refer $ *viewer-position *viewer-forward *viewer-upward move-viewer-by! rotate-glance-by! spin-glance-by! v3-coordinates
+          js-ffi.contract :refer $ expect-number
+          js-ffi.browser :refer $ window-host element-set-style!
+          js-ffi.shared :refer $ performance-now
+          |../hud.mjs :default hud-module
     'sapium.config $ %{} 'FileEntry
       :defs $ {}
-        '*shader-programs $ %{} 'CodeEntry (:doc |)
+        '*shader-programs $ %{} 'CodeEntry
           :code $ quote $ defref *shader-programs ({})
-          :examples $ []
           :schema $ quote $ Ref (Map String ProgramInfoHost)
-        'MobileDetectHost $ %{} 'CodeEntry (:doc |)
+        'MobileDetectHost $ %{} 'CodeEntry
           :code $ quote $ deftrait MobileDetectHost
             .mobile $ Fn sapium.config/MobileDetectHost $ -> (JsNullish String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'ProgramInfoHost $ %{} 'CodeEntry (:doc |)
+        'ProgramInfoHost $ %{} 'CodeEntry
           :code $ quote $ deftrait ProgramInfoHost (:program 'JsObject)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'back-cone-scale $ %{} 'CodeEntry (:doc |)
+        'back-cone-scale $ %{} 'CodeEntry
           :code $ quote $ def back-cone-scale 1
-          :examples $ []
           :schema $ quote Number
-        'cached-build-program $ %{} 'CodeEntry (:doc |)
+        'cached-build-program $ %{} 'CodeEntry
           :code $ quote $ defn cached-build-program (gl vs fs)
             let
                 caches @*shader-programs
@@ -196,27 +179,22 @@
                       , 'sapium.config/ProgramInfoHost
                   swap! *shader-programs assoc field program
                   , program
-          :examples $ []
           :schema $ quote $ Fn JsObject String String (-> ProgramInfoHost) (:features :js-ffi :state)
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-        'dpr $ %{} 'CodeEntry (:doc |)
+        'dpr $ %{} 'CodeEntry
           :code $ quote $ def dpr (read-dpr)
-          :examples $ []
           :schema $ quote Number
-        'half-pi $ %{} 'CodeEntry (:doc |)
+        'half-pi $ %{} 'CodeEntry
           :code $ quote $ def half-pi (* 0.5 &PI)
-          :examples $ []
           :schema $ quote Number
-        'hide-tabs? $ %{} 'CodeEntry (:doc |)
+        'hide-tabs? $ %{} 'CodeEntry
           :code $ quote $ def hide-tabs?
             = |true $ .unwrap-or (get-env |hide-tabs) |false
-          :examples $ []
           :schema $ quote Bool
-        'inline-shader $ %{} 'CodeEntry (:doc |)
+        'inline-shader $ %{} 'CodeEntry
           :code $ quote $ defmacro inline-shader (name)
             let
                 shader $ if (blank? calcit-dirname) (str |shaders/ name)
@@ -224,125 +202,105 @@
                       dir $ if (.ends-with? calcit-dirname |/) calcit-dirname $ str calcit-dirname |/
                     str dir |shaders/ name
               quasiquote $ include-text ~shader
-          :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr String
-        'mobile? $ %{} 'CodeEntry (:doc |)
+        'mobile? $ %{} 'CodeEntry
           :code $ quote $ def mobile? (read-mobile)
-          :examples $ []
           :schema $ quote $ Option String
-        'read-dpr $ %{} 'CodeEntry (:doc |)
+        'read-dpr $ %{} 'CodeEntry
           :code $ quote $ defn read-dpr () (expect-number |devicePixelRatio js/window.devicePixelRatio)
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
-        'read-mobile $ %{} 'CodeEntry (:doc |)
+        'read-mobile $ %{} 'CodeEntry
           :code $ quote $ defn read-mobile ()
             let
                 host $ js-cast
                   calcit.js/new mobile-detect $ user-agent
                   , 'sapium.config/MobileDetectHost
               js-nullish->option $ host .mobile
-          :examples $ []
           :schema $ quote $ Fn
             -> $ Option String
             :features :js-ffi
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns sapium.config
-          :require (|mobile-detect :default mobile-detect) (|twgl.js :as twgl)
-            sapium.$meta :refer $ calcit-dirname
-            js-ffi.contract :refer $ expect-number expect-object
-            js-ffi.browser :refer $ user-agent
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns sapium.config $ :require (|mobile-detect :default mobile-detect) (|twgl.js :as twgl)
+          sapium.$meta :refer $ calcit-dirname
+          js-ffi.contract :refer $ expect-number expect-object
+          js-ffi.browser :refer $ user-agent
     'sapium.global $ %{} 'FileEntry
       :defs $ {}
-        '*gl-context $ %{} 'CodeEntry (:doc |)
+        '*gl-context $ %{} 'CodeEntry
           :code $ quote $ defref *gl-context (read-gl-context)
-          :examples $ []
           :schema $ quote $ Ref JsObject
-        'CanvasHost $ %{} 'CodeEntry (:doc |)
+        'CanvasHost $ %{} 'CodeEntry
           :code $ quote $ deftrait CanvasHost
             .get-context $ Fn sapium.global/CanvasHost String $ -> (JsNullish JsObject)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'canvas $ %{} 'CodeEntry (:doc |)
+        'canvas $ %{} 'CodeEntry
           :code $ quote $ def canvas (read-canvas)
-          :examples $ []
           :schema $ quote DomElementHost
-        'read-canvas $ %{} 'CodeEntry (:doc |)
+        'read-canvas $ %{} 'CodeEntry
           :code $ quote $ defn read-canvas ()
             .unwrap $ query-selector |canvas
-          :examples $ []
           :schema $ quote $ Fn (-> DomElementHost)
-        'read-gl-context $ %{} 'CodeEntry (:doc |)
+        'read-gl-context $ %{} 'CodeEntry
           :code $ quote $ defn read-gl-context ()
             let
                 host $ js-cast canvas 'sapium.global/CanvasHost
                 gl $ host .get-context |webgl
               if (js-nullish? gl) (raise |WebGL-unavailable) (expect-object |WebGL gl)
-          :examples $ []
           :schema $ quote $ Fn (-> JsObject) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns sapium.global
-          :require
-            js-ffi.browser :refer $ query-selector DomElementHost
-            js-ffi.contract :refer $ expect-object
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns sapium.global $ :require
+          js-ffi.browser :refer $ query-selector DomElementHost
+          js-ffi.contract :refer $ expect-object
     'sapium.math $ %{} 'FileEntry
       :defs $ {}
-        '&v+ $ %{} 'CodeEntry (:doc |)
+        '&v+ $ %{} 'CodeEntry
           :code $ quote $ defn &v+ (a b)
             let[] (x y z) a $ let[] (x2 y2 z2) b $ [] (&+ x x2) (&+ y y2) (&+ z z2)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        '&v- $ %{} 'CodeEntry (:doc |)
+        '&v- $ %{} 'CodeEntry
           :code $ quote $ defn &v- (a b)
             let[] (x y z) a $ let[] (x2 y2 z2) b $ [] (&- x x2) (&- y y2) (&- z z2)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        'c-distance $ %{} 'CodeEntry (:doc |)
+        'c-distance $ %{} 'CodeEntry
           :code $ quote $ defn c-distance (p1 p2)
             let[] (x y) p1 $ let[] (a b) p2 $ sqrt
               +
                 pow (- x a) 2
                 pow (- y b) 2
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number) (-> Number)
-        'square $ %{} 'CodeEntry (:doc |)
+        'square $ %{} 'CodeEntry
           :code $ quote $ defn square (x) (&* x x)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sum-squares $ %{} 'CodeEntry (:doc |)
+        'sum-squares $ %{} 'CodeEntry
           :code $ quote $ defn sum-squares (a b)
             &+ (&* a a) (&* b b)
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns sapium.math
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns sapium.math
     'sapium.perspective $ %{} 'FileEntry
       :defs $ {}
-        '*viewer-forward $ %{} 'CodeEntry (:doc |)
+        '*viewer-forward $ %{} 'CodeEntry
           :code $ quote $ defref *viewer-forward (v3 0 0 -1)
-          :examples $ []
           :schema $ quote $ Ref V3
-        '*viewer-position $ %{} 'CodeEntry (:doc |)
+        '*viewer-position $ %{} 'CodeEntry
           :code $ quote $ defref *viewer-position (v3 0 1 4)
-          :examples $ []
           :schema $ quote $ Ref V3
-        '*viewer-upward $ %{} 'CodeEntry (:doc |)
+        '*viewer-upward $ %{} 'CodeEntry
           :code $ quote $ defref *viewer-upward (v3 0 1 0)
-          :examples $ []
           :schema $ quote $ Ref V3
-        'move-viewer-by! $ %{} 'CodeEntry (:doc |)
+        'move-viewer-by! $ %{} 'CodeEntry
           :code $ quote $ defn move-viewer-by! (x0 y0 z0)
             let
                 dv $ to-viewer-axis x0 y0 z0
                 position @*viewer-position
               reset! *viewer-position $ &v+ position dv
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Unit) (:features :state)
-        'rotate-glance-by! $ %{} 'CodeEntry (:doc |)
+        'rotate-glance-by! $ %{} 'CodeEntry
           :code $ quote $ defn rotate-glance-by! (x y)
             if (not= x 0)
               let
@@ -365,9 +323,8 @@
                   v-scale upward $ cos da
                   v-scale forward $ negate $ sin da
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Unit) (:features :state)
-        'spin-glance-by! $ %{} 'CodeEntry (:doc |)
+        'spin-glance-by! $ %{} 'CodeEntry
           :code $ quote $ defn spin-glance-by! (v)
             if (not= v 0)
               let
@@ -379,9 +336,8 @@
                   v-scale upward $ cos da
                   v-scale rightward $ sin da
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Number (-> Unit) (:features :state)
-        'to-viewer-axis $ %{} 'CodeEntry (:doc |)
+        'to-viewer-axis $ %{} 'CodeEntry
           :code $ quote $ defn to-viewer-axis (x y z)
             let
                 forward @*viewer-forward
@@ -392,16 +348,14 @@
                   v-scale rightward $ negate x
                   v-scale upward y
                 v-scale forward $ negate z
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> V3) (:features :state)
-        'v3-coordinates $ %{} 'CodeEntry (:doc |)
+        'v3-coordinates $ %{} 'CodeEntry
           :code $ quote $ defn v3-coordinates (v)
             match v $
               :v3 x y z
               [] x y z
-          :examples $ []
           :schema $ quote $ Fn V3
             -> $ Tuple Number Number Number
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns sapium.perspective
-          :require $ quaternion.vector :refer $ V3 v3 v-cross v-scale &v+
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns sapium.perspective $ :require
+          quaternion.vector :refer $ V3 v3 v-cross v-scale &v+
